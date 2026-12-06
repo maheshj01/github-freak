@@ -19,10 +19,10 @@ import reportWebVitals from './reportWebVitals';
 const Layout = () => {
   const date = new Date();
   const currentYear = date.getFullYear();
-  const isLastWeekOfYear = date.getMonth() === 11 && date.getDate() >= Constants.kDaysAfterInLastMonth;
+  const isYearInReviewSeason = Constants.isYearInReviewSeason(date);
   const isBaseRoute = window.location.pathname === '/';
   const isYearRoute = window.location.pathname.startsWith('/year');
-  const showYearButton = isLastWeekOfYear && !isBaseRoute && !isYearRoute;
+  const showYearButton = isYearInReviewSeason && !isBaseRoute && !isYearRoute;
   return (
     <div className='relative'>
       <div className="fixed top-5 right-2 flex items-center w-full">

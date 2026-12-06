@@ -46,8 +46,8 @@ export default function App() {
   const isDark = theme.mode === 'dark';
   const date = new Date();
   const currentYear = date.getFullYear();
-  const isLastWeekOfYear = date.getMonth() === 11 && date.getDate() >= Constants.kDaysAfterInLastMonth;
-  const showYearButton = isLastWeekOfYear;
+  const isYearInReviewSeason = Constants.isYearInReviewSeason(date);
+  const showYearButton = isYearInReviewSeason;
   return (
     <div className={`min-h-screen bg-gradient ${theme.mode === 'dark' ? 'theme-aqua-dark' : 'theme-aqua-light'} z-50`}>
       <AutoscrollingTopRepos />
