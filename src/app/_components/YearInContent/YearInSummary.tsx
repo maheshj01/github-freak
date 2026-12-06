@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import { FaCalendarCheck, FaCode, FaCodeBranch, FaDownload, FaFire, FaGithub, FaLaptopCode, FaTrophy } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { useTheme } from '../../context/AppThemeProvider';
+import { useGitHubUser } from '../../hooks/GithubUser';
 import Analytics from '../../services/Analytics';
 import { useYearInGithubStore, YearStats } from '../../store/yearInGithubStore';
 
@@ -15,7 +16,10 @@ interface YearInSummaryProps {
 const YearInSummary: React.FC<YearInSummaryProps> = ({ stats, selectedYear }) => {
     const { theme } = useTheme();
     const isDark = theme.mode === 'dark';
-    const { user, username } = useYearInGithubStore();
+    const { username } = useYearInGithubStore();
+    const { user: fetchedUser } = useGitHubUser(username);
+    // Ignore a cached profile that belongs to a different username
+    const user = fetchedUser && fetchedUser.login?.toLowerCase() === username?.toLowerCase() ? fetchedUser : null;
     const summaryRef = useRef<HTMLDivElement>(null);
     const shareButtonsRef = useRef<HTMLDivElement>(null);
     const [isCapturing, setIsCapturing] = React.useState(false);
@@ -153,7 +157,7 @@ const YearInSummary: React.FC<YearInSummaryProps> = ({ stats, selectedYear }) =>
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
             >
-                @{user?.login || 'github-user'}
+                @{user?.login || username || 'github-user'}
             </motion.p>
 
             {/* Title - using solid color since html2canvas doesn't support background-clip: text */}
